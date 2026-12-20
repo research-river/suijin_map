@@ -757,6 +757,25 @@ const PAST_EVENTS = {
     metaUrl: "rainfall_archive/events/typhoon25_2026/frames.json",
     baseDir: "rainfall_archive/events/typhoon25_2026/frames/",
   },
+  // 降雪は録画側が要素ごとに別イベントで保存するため、1要素=1エントリ(kind: "snow")
+  snow_20261220_snowd: {
+    kind: "snow",
+    label: "積雪の深さ(2026年12月20日)",
+    metaUrl: "rainfall_archive/events/snow_20261220_snowd/frames.json",
+    baseDir: "rainfall_archive/events/snow_20261220_snowd/frames/",
+  },
+  snow_20261220_snowf01h: {
+    kind: "snow",
+    label: "1時間降雪量(2026年12月20日)",
+    metaUrl: "rainfall_archive/events/snow_20261220_snowf01h/frames.json",
+    baseDir: "rainfall_archive/events/snow_20261220_snowf01h/frames/",
+  },
+  snow_20261220_snowf24h: {
+    kind: "snow",
+    label: "24時間降雪量(2026年12月20日)",
+    metaUrl: "rainfall_archive/events/snow_20261220_snowf24h/frames.json",
+    baseDir: "rainfall_archive/events/snow_20261220_snowf24h/frames/",
+  },
 };
 let peActive  = false;
 let peEventId = null;
@@ -1426,6 +1445,7 @@ async function peEnable(eventId) {
 
   peActive  = true;
   peEventId = eventId;
+  peUpdatePanelTitle();
   document.getElementById("nowcast-toggle").checked = true;
   document.getElementById("nowcast-ctrl").hidden = false;
   document.getElementById("nc-opacity-ctrl").classList.add("visible");
@@ -1448,8 +1468,16 @@ async function peEnable(eventId) {
   updateAttribution();
 }
 
+function peUpdatePanelTitle() {
+  const titleEl = document.getElementById("nc-panel-title");
+  if (!titleEl) return;
+  titleEl.textContent = peActive && PAST_EVENTS[peEventId]?.kind === "snow"
+    ? "降雪・積雪" : "降水ナウキャスト";
+}
+
 function peDisable() {
   peActive = false;
+  peUpdatePanelTitle();
   peStop();
   peRemoveLayer();
   const elementSelect = document.getElementById("nc-element");
