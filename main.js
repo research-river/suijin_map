@@ -760,19 +760,19 @@ const PAST_EVENTS = {
   // 降雪は録画側が要素ごとに別イベントで保存するため、1要素=1エントリ(kind: "snow")
   snow_20261220_snowd: {
     kind: "snow",
-    label: "積雪の深さ(2026年12月20日)",
+    label: "積雪の深さ(2026年12月20-21日)",
     metaUrl: "rainfall_archive/events/snow_20261220_snowd/frames.json",
     baseDir: "rainfall_archive/events/snow_20261220_snowd/frames/",
   },
   snow_20261220_snowf01h: {
     kind: "snow",
-    label: "1時間降雪量(2026年12月20日)",
+    label: "1時間降雪量(2026年12月20-21日)",
     metaUrl: "rainfall_archive/events/snow_20261220_snowf01h/frames.json",
     baseDir: "rainfall_archive/events/snow_20261220_snowf01h/frames/",
   },
   snow_20261220_snowf24h: {
     kind: "snow",
-    label: "24時間降雪量(2026年12月20日)",
+    label: "24時間降雪量(2026年12月20-21日)",
     metaUrl: "rainfall_archive/events/snow_20261220_snowf24h/frames.json",
     baseDir: "rainfall_archive/events/snow_20261220_snowf24h/frames/",
   },
